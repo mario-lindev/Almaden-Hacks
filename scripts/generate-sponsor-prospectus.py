@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory(prefix='almaden-prospectus-') as temporary:
     text(p, DATA['intro'], 48, 215, 13, width=500, height=100)
     art = Path(temporary) / 'scene.png'
     scene = Image.open(ROOT / 'public/art/almaden-scene-soft-sky.webp').convert('RGB')
-    ImageOps.fit(scene, (1836, 675), centering=(0.5, 0.7)).save(art)
+    ImageOps.fit(scene, (1836, 675), centering=(0.5, 0.28)).save(art)
     p.insert_image(fitz.Rect(0, 326, 612, 551), filename=str(art), keep_proportion=True)
     text(p, DATA['date'], 48, 576, 20, BLUE)
     text(p, DATA['location'], 48, 607, 12)
