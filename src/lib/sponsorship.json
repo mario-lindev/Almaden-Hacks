@@ -1,0 +1,50 @@
+{
+  "title": "Give the next generation room to build.",
+  "intro": "Almaden Hacks is a student-organized hackathon for software and hardware projects in Almaden Valley, San Jose. We bring students together to turn their ideas into working projects, learn from each other, and meet people who build for a living.",
+  "date": "June 5, 2027",
+  "location": "Almaden Valley, San Jose",
+  "details": "Starts at 8:00 AM Pacific. Final venue and eligibility details will be announced on the event website.",
+  "organizers": "Organized by students at Leland High School. Co-founders Mario Lin, Rishith Chennupati, and Varun Chilukuri lead a student team across outreach, design, and operations, with volunteer judges in hardware and software.",
+  "purpose": "Help students go from an idea to something they can show. Your support puts practical tools, guidance, and resources within reach, whether someone is building their first website or experimenting with a physical prototype.",
+  "support": [
+    {
+      "title": "Event funding",
+      "body": "Help cover venue costs, meals, event supplies, and the resources needed to run a welcoming day of building."
+    },
+    {
+      "title": "Software & credits",
+      "body": "Offer API credits, cloud access, developer tools, educational licenses, or prize subscriptions. Please share redemption rules, age requirements, expiry dates, and any billing conditions."
+    },
+    {
+      "title": "Hardware & materials",
+      "body": "Contribute or lend robotics kits, microcontrollers, sensors, cameras, tools, fabrication support, or prototyping materials. We can discuss supervised use, logistics, and returns for loaned equipment."
+    },
+    {
+      "title": "Food & essentials",
+      "body": "Support meals, snacks, drinks, or useful supplies so students can spend more of the day focused on their projects."
+    },
+    {
+      "title": "People & expertise",
+      "body": "Volunteer as a mentor or judge, offer a practical workshop, or help shape a relevant project challenge with the organizers."
+    }
+  ],
+  "partnerIntro": "There is no single way to be a good partner. Tell us what you can contribute, and we will agree on a useful, realistic collaboration.",
+  "benefits": [
+    {
+      "title": "Recognition",
+      "body": "Discuss logo placement on the event website and acknowledgments in agreed event materials."
+    },
+    {
+      "title": "Hands-on connection",
+      "body": "Help students discover your tools through credits, a workshop, mentoring, or an optional challenge that fits the event."
+    },
+    {
+      "title": "A story worth sharing",
+      "body": "Discuss an event recap and examples of what your support helped students build, subject to participant consent."
+    }
+  ],
+  "terms": "Recognition, activities, contribution amounts, equipment arrangements, and any sponsor-specific challenge are agreed individually before confirmation. Contact us to shape a partnership around your goals and the resources students need.",
+  "contact": "hackathonleland@gmail.com",
+  "website": "https://almadenhacks.com",
+  "fiscal": "Financial contributions can be coordinated through our HCB fiscal sponsorship page. Please contact the organizers before arranging a contribution or shipping equipment."
+}

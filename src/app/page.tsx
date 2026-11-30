@@ -12,7 +12,7 @@ const faqs = [
   ["When and where?", "June 5, 2027, starting at 8:00 AM Pacific in Almaden Valley, San Jose. The venue and full eligibility details are coming soon."],
   ["Do I need a team?", "Come with friends or meet teammates at the event. Bring a laptop and charger; team details and a packing list will follow."],
   ["Will there be hardware?", "Yes! Hardware will be part of Almaden Hacks, alongside software projects. Details on available equipment and materials are coming soon."],
-  ["Can I help or sponsor?", "Yes. Support the event through our HCB page. Mentor and sponsorship details are coming soon."],
+  ["Can I help or sponsor?", "Yes. Read our sponsor prospectus for ways to contribute funding, tools, hardware, food, or mentoring. Financial contributions can be coordinated through our HCB page."],
 ];
 export default function Home() {
   return <>
@@ -46,6 +46,7 @@ export default function Home() {
       <section className="sponsors section-wrap" id="sponsors" aria-labelledby="sponsors-title">
         <div className="sponsor-heading"><h2 id="sponsors-title">Partners &amp; Sponsors</h2><p>Prizes, tools, and support for Almaden Hacks.</p></div>
         <Sponsors />
+        <Link className="text-link" href="/sponsor" style={{ marginTop: 28 }}>Become a sponsor · Read the prospectus <span aria-hidden="true">↗</span></Link>
       </section>
 
       <section className="faq section-wrap" id="faq" aria-labelledby="faq-title">
@@ -56,7 +57,7 @@ export default function Home() {
     </main>
     <footer className="footer">
       <a href="#top" className="footer-wordmark" aria-label="Almaden Hacks, back to top">Almaden Hacks</a>
-      <div className="footer-top"><div><a href="#about">About</a><a href="#sponsors">Sponsorship</a><a href="#faq">FAQ</a><Link href="/team">Our Team</Link></div><a href="#top" className="back-top">Back to top ↑</a></div>
+      <div className="footer-top"><div><a href="#about">About</a><Link href="/sponsor">Sponsorship</Link><a href="#faq">FAQ</a><Link href="/team">Our Team</Link></div><a href="#top" className="back-top">Back to top ↑</a></div>
       <div className="footer-bottom"><span>Organized by students at Leland High School.</span><a href="https://hcb.hackclub.com/almaden-hacks" target="_blank" rel="noreferrer">Fiscally sponsored by HCB</a></div>
       <div className="design-credit"><span>Website designed by <a href="https://mariolin.com" target="_blank" rel="noreferrer">Mario Lin</a> and <a href="https://rishithc.com" target="_blank" rel="noreferrer">Rishith Chennupati</a></span><a href="https://github.com/rishith-c" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rishith-chennupati-b4ba202a4/" target="_blank" rel="noreferrer">LinkedIn</a></div>
     </footer>
