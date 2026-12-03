@@ -24,7 +24,7 @@ export default function SponsorPage() {
     <Nav />
     <main id="main" className={styles.page}>
       <header className={styles.hero}>
-        <div className={styles.landscape}><Image src="/art/almaden-scene-soft-sky.webp" alt="" fill priority sizes="100vw" /></div>
+        <div className={styles.landscape}><Image src="/art/almaden-editorial.webp" alt="" fill priority sizes="100vw" /></div>
         <div className={styles.heroContent}>
           <Link className="text-link" href="/">Almaden Hacks</Link>
           <p className={styles.label}>Sponsor prospectus · 2027</p>

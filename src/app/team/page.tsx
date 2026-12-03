@@ -122,7 +122,7 @@ export default function TeamPage() {
           </div>
           <div className={styles.landscape}>
             <Image
-              src="/art/almaden-scene-soft-sky.webp"
+              src="/art/almaden-editorial.webp"
               alt=""
               fill
               sizes="(max-width: 720px) 100vw, 55vw"
