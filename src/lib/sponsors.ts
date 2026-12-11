@@ -42,6 +42,12 @@ export const SPONSOR_GROUPS: SponsorGroup[] = [
         "logo": "/marks/elevenlabs.svg",
         "description": "One free month of Creator for every participant, plus Pro and Scale plans for winners",
         "layout": "wordmark"
+      },
+      {
+        "name": "LiteHacks",
+        "href": "https://litehacks.xyz",
+        "logo": "/marks/litehacks.svg",
+        "description": "Hackathon judging platform"
       }
     ]
   },
