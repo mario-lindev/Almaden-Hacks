@@ -39,8 +39,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={serif.variable}>
+    <html lang="en" className={serif.variable} suppressHydrationWarning>
       <head>
+        {/* Opt the home hero into its load entrance before first paint; CSS reveals it if scripts fail. */}
+        <script dangerouslySetInnerHTML={{ __html: `if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-pending")` }} />
         <link rel="stylesheet" href="https://luma.com/fonts/rocgrotesk.css" />
       </head>
       <body>{children}</body>

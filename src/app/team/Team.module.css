@@ -129,3 +129,11 @@ a.card:hover .name {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.card :global(.icon) { width: 16px; height: 16px; margin-top: 3px; color: var(--muted); transition: transform .25s var(--ease-out), color .2s ease; }
+a.card { transition: border-color .2s ease, transform .16s var(--ease-out); }
+a.card:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover { border-color: #b9bdb1; }
+  a.card:hover :global(.icon) { color: var(--dark); transform: translate(2px, -2px); }
+}

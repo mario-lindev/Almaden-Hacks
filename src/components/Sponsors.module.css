@@ -15,6 +15,8 @@
   --tile-height: 100px;
   --logo-height: 44px;
   --logo-width: 174px;
+  --icon-size: 36px;
+  --name-size: 15px;
   display: grid; grid-template-columns: 106px minmax(0, 1fr); gap: 22px; align-items: start;
 }
 .tier[data-tier="Partners"] {
@@ -26,11 +28,15 @@
   --tile-height: 152px;
   --logo-height: 64px;
   --logo-width: 240px;
+  --icon-size: 52px;
+  --name-size: 24px;
 }
 .tier[data-tier="Silver"] {
   --tile-height: 118px;
   --logo-height: 48px;
   --logo-width: 186px;
+  --icon-size: 38px;
+  --name-size: 16px;
 }
 .tier[data-tier="Bronze"] {
   --tile-height: 92px;
@@ -44,12 +50,19 @@
 .tierTitle { margin: 26px 0 0; font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
 .grid > li { min-width: 0; }
-.tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--tile-height); height: 100%; padding: 14px 12px; border: 1px solid var(--sponsor-line); border-radius: 5px; background: var(--sponsor-paper); transition: background .18s, border-color .18s; }
+.tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--tile-height); height: 100%; padding: 14px 12px; border: 1px solid var(--sponsor-line); border-radius: 5px; background: var(--sponsor-paper); transition: background-color .18s ease, border-color .18s ease, box-shadow .25s var(--ease-out), transform .25s var(--ease-out); }
 .tile:hover { background: var(--sponsor-hover); border-color: var(--sponsor-muted); }
+.tile:active { transform: scale(.98); transition-duration: .12s; }
+/* The list item stays put as the hover target while the tile lifts, so edges never flicker. */
+@media (hover: hover) and (pointer: fine) {
+  .grid > li:hover .tile { transform: translateY(-2px); box-shadow: 0 8px 18px -10px #22251f40; }
+  .grid > li:hover .tile:active { transform: translateY(-2px) scale(.98); }
+}
 .tile:focus-visible { outline: 2px solid var(--sponsor-ink); outline-offset: 3px; }
 .identity { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-width: 0; }
-.icon img { flex: none; width: 36px; height: 36px; object-fit: contain; }
-.icon span { font-size: 15px; font-weight: 500; line-height: 1.25; }
+.icon { gap: calc(var(--icon-size) / 4); }
+.icon img { flex: none; width: var(--icon-size); height: var(--icon-size); object-fit: contain; }
+.icon span { font-size: var(--name-size); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
 .wordmark { height: var(--logo-height); }
 .wordmark img { width: 100%; max-width: var(--logo-width); height: var(--logo-height); object-fit: contain; }
 .featured, .featured:hover { background: var(--sponsor-dark); border-color: var(--sponsor-dark); color: var(--sponsor-light); overflow: hidden; }
@@ -76,11 +89,13 @@
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tier[data-tier="Partners"] .grid { grid-template-columns: minmax(0, 1fr); }
   .tier[data-tier="Gold"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .icon span { font-size: 14px; }
+  .tier[data-tier="Gold"] { --icon-size: 36px; --name-size: 17px; }
+  .tier[data-tier="Silver"] { --icon-size: 34px; --name-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tile, .invite a { transition: none; }
+  .tile:active, .grid > li:hover .tile { transform: none; }
 }
 
 /* The official Scrimba wordmark is white; retain its intended dark surface. */
@@ -92,16 +107,49 @@
   color: var(--sponsor-muted);
 }
 
-.cyclePause {
-  margin-right: 0.4em;
-  accent-color: var(--sponsor-ink);
+.cycleToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  user-select: none;
 }
+.cycleToggle:hover { color: var(--sponsor-ink); }
+/* A small switch: the track darkens and the knob slides when the marquee is paused. */
+.cyclePause {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--sponsor-line);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.cyclePause::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sponsor-paper);
+  box-shadow: 0 1px 2px #22251f33;
+  transition: transform .22s var(--ease-out);
+}
+.cyclePause:checked { background: var(--sponsor-ink); }
+.cyclePause:checked::before { transform: translateX(12px); }
+.cyclePause:focus-visible { outline: 2px solid var(--sponsor-ink); outline-offset: 3px; }
 
 .cycleWindow {
   display: grid;
   gap: 12px;
   overflow: hidden;
-  margin-top: 10px;
+  margin-top: 4px;
   padding-block: 16px;
   border-block: 1px solid var(--sponsor-line);
   mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
@@ -156,7 +204,7 @@
   height: 28px;
 }
 
-.cyclePause:checked ~ .cycleWindow .cycleTrack,
+.cycle:has(.cyclePause:checked) .cycleTrack,
 .cycleWindow:hover .cycleTrack {
   animation-play-state: paused;
 }
@@ -168,4 +216,9 @@
 @media (prefers-reduced-motion: reduce) {
   .cycle { display: none; }
   .cycleTrack { animation: none; }
+}
+
+.invite a :global(.icon) { transition: transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .invite a:hover :global(.icon) { transform: translate(2px, -2px); }
 }

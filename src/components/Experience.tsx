@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Constellation, Donut, Gear } from "./AsciiScenes";
 import EventActions from "./EventActions";
 import styles from "./Experience.module.css";
@@ -33,7 +33,8 @@ export default function Experience() {
 
   return (
     <div className={styles.experience}>
-      <div className={styles.tabs} role="tablist" aria-label="Explore the experience">
+      <div className={styles.tabs} role="tablist" aria-label="Explore the experience" style={{ "--active": active } as CSSProperties}>
+        <span className={styles.indicator} aria-hidden="true" />
         {experiences.map((experience, index) => (
           <button
             key={experience.title}
@@ -59,12 +60,12 @@ export default function Experience() {
         aria-labelledby={`${id}-tab-${active}`}
         tabIndex={0}
       >
-        <div className={styles.copy}>
+        <div className={styles.copy} key={`copy-${active}`}>
           <h3>{title}</h3>
           <p>{description}</p>
           <EventActions />
         </div>
-        <div className={styles.art}><Art /></div>
+        <div className={styles.art} key={`art-${active}`}><Art /></div>
       </div>
     </div>
   );

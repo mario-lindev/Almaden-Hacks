@@ -1,4 +1,5 @@
 import { EVENT_LINKS } from "@/lib/event";
+import Icon from "./Icon";
 
 type EventActionsProps = {
   kind?: "register" | "discord";
@@ -12,7 +13,7 @@ export default function EventActions({
   if (kind === "discord") {
     return (
       <a className={className} href={EVENT_LINKS.discord} target="_blank" rel="noreferrer">
-        Join our Discord<span aria-hidden="true">↗</span>
+        Join our Discord<Icon name="arrow-up-right" />
       </a>
     );
   }
@@ -24,7 +25,7 @@ export default function EventActions({
       target="_blank"
       rel="noreferrer"
     >
-      Register<span aria-hidden="true">↗</span>
+      Register<Icon name="arrow-up-right" />
     </a>
   );
 }

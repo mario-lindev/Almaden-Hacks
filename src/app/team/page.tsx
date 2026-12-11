@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import styles from "./Team.module.css";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Our Team | Almaden Hacks",
@@ -102,7 +103,7 @@ function MemberCard({ member }: { member: TeamMember }) {
   return member.href ? (
     <a className={styles.card} href={member.href} target="_blank" rel="noopener noreferrer">
       {details}
-      <span aria-hidden="true">↗</span>
+      <Icon name="arrow-up-right" />
     </a>
   ) : (
     <div className={styles.card}>{details}</div>

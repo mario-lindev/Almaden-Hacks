@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { EVENT_LINKS } from "@/lib/event";
 import EventActions from "./EventActions";
 import styles from "./Nav.module.css";
+import Icon from "./Icon";
 
 const NAV_LINKS = [
   ["About", "about"],
@@ -52,7 +53,7 @@ export default function Nav() {
         onClick={() => setOpen((wasOpen) => !wasOpen)}
       >
         {open ? "Close" : "Menu"}
-        <span className={styles.menuIcon} aria-hidden="true">{open ? "×" : "☰"}</span>
+        <Icon name={open ? "close" : "menu"} className={styles.menuIcon} />
       </button>
       <nav
         id="site-navigation"

@@ -24,7 +24,9 @@ export default function Clock() {
     {started && <p className="countdown-status">The event has started.</p>}
     <div className="countdown-units" aria-live="off">
       {["Days", "Hours", "Minutes", "Seconds"].map((label, i) => <div className="countdown-unit" key={label}>
-        <span className="countdown-number">{remaining ? String(remaining[i]).padStart(2, "0") : "––"}</span>
+        <span className="countdown-number">{remaining
+          ? <span className="countdown-digit" key={remaining[i]}>{String(remaining[i]).padStart(2, "0")}</span>
+          : "––"}</span>
         <span className="countdown-caption">{label}</span>
       </div>)}
     </div>

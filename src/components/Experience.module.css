@@ -6,10 +6,24 @@
   background: var(--surface);
 }
 
-.tabs { display: flex; gap: 14px; padding: 20px; }
+.tabs { --tab-gap: 14px; --tab-pad: 20px; position: relative; display: flex; gap: var(--tab-gap); padding: var(--tab-pad); }
+/* One shared surface slides between tabs, so the selection reads as a single object moving. */
+.indicator {
+  position: absolute;
+  top: var(--tab-pad);
+  bottom: var(--tab-pad);
+  left: var(--tab-pad);
+  width: calc((100% - 2 * var(--tab-pad) - 2 * var(--tab-gap)) / 3);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px #1d22200d;
+  transform: translateX(calc(var(--active) * (100% + var(--tab-gap))));
+  transition: transform .32s var(--ease-in-out);
+}
 .tab {
   flex: 1;
   position: relative;
+  z-index: 1;
   min-height: 72px;
   padding: 18px 24px;
   border: 0;
@@ -18,10 +32,11 @@
   color: var(--muted);
   font-size: 18px;
   font-weight: 500;
-  transition: color .18s, background .18s, box-shadow .18s;
+  transition: color .18s ease, background-color .18s ease;
 }
-.tab:hover { background: var(--paper); color: var(--ink); }
-.tab[aria-selected="true"] { color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="false"]:hover { background: #f6f5ef99; }
+.tab[aria-selected="true"] { color: var(--ink); }
 .tab:focus-visible { z-index: 1; outline-offset: -5px; }
 .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 40px; align-items: center; }
 .panel:focus-visible { outline-offset: -5px; }
@@ -29,6 +44,9 @@
 .copy h3 { margin: 0 0 22px; font-size: clamp(30px, 3.6vw, 48px); }
 .copy p { max-width: 360px; margin: 0 0 32px; color: var(--muted); font-size: 22px; line-height: 1.5; }
 .art { width: 100%; aspect-ratio: 1.15; overflow: hidden; border-radius: 5px; background: transparent; }
+.copy, .art { animation: panel-in .32s var(--ease-out) both; }
+.art { animation-delay: .04s; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
 
 @media (max-width: 800px) {
   .experience { margin-top: 32px; }
@@ -37,7 +55,7 @@
   .copy p { font-size: 19px; }
 }
 @media (max-width: 600px) {
-  .tabs { gap: 6px; padding: 12px; }
+  .tabs { --tab-gap: 6px; --tab-pad: 12px; }
   .tab { min-height: 54px; padding: 14px 8px; font-size: 16px; }
   .panel { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
   .copy h3 { margin-bottom: 14px; font-size: 30px; }
@@ -45,5 +63,6 @@
   .art { aspect-ratio: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tab { transition: none; }
+  .tab, .indicator { transition: none; }
+  @keyframes panel-in { from { opacity: 0; } }
 }

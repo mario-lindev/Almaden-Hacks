@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SPONSOR_GROUPS, type Sponsor } from "@/lib/sponsors";
 import styles from "./Sponsors.module.css";
+import Icon from "./Icon";
 
 function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
   const featured = sponsor.layout === "featured";
@@ -41,8 +42,10 @@ function SponsorCycle({ sponsors }: { sponsors: Sponsor[] }) {
 
   return (
     <div className={styles.cycle}>
-      <input className={styles.cyclePause} id="sponsor-cycle-pause" type="checkbox" />
-      <label htmlFor="sponsor-cycle-pause">Pause logo animation</label>
+      <label className={styles.cycleToggle}>
+        <input className={styles.cyclePause} type="checkbox" role="switch" />
+        <span>Pause logo animation</span>
+      </label>
       <div className={styles.cycleWindow} aria-hidden="true">
         {rows.map((row, index) => (
           <div className={styles.cycleTrack} key={index}>
@@ -98,7 +101,7 @@ export default function Sponsors() {
       <div className={styles.invite}>
         <p>Interested in sponsoring?</p>
         <a href="https://hcb.hackclub.com/almaden-hacks" target="_blank" rel="noreferrer">
-          Support Almaden Hacks <span aria-hidden="true">↗</span>
+          Support Almaden Hacks <Icon name="arrow-up-right" />
         </a>
       </div>
     </div>
