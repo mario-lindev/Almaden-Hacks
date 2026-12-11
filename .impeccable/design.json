@@ -1,260 +1,462 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T04:50:16.849681+00:00",
+  "generatedAt": "2026-12-11T07:54:15.034211+00:00",
   "title": "Design System: Almaden Hacks",
   "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#151b22",
+        "tonalRamp": [
+          "#21262c",
+          "#37414e",
+          "#4b5d71",
+          "#5e7897",
+          "#8497ae",
+          "#abb7c4",
+          "#d0d6dc",
+          "#f1f2f4"
+        ]
+      },
+      "charcoal": {
+        "role": "primary",
+        "displayName": "Charcoal Ink",
+        "canonical": "#252630",
+        "tonalRamp": [
+          "#232429",
+          "#3c3d49",
+          "#545669",
+          "#6b6e8a",
+          "#8d8fa5",
+          "#b1b2bf",
+          "#d3d3da",
+          "#f1f2f3"
+        ]
+      },
+      "charcoal-hover": {
+        "role": "primary",
+        "displayName": "Charcoal Ink Hover",
+        "canonical": "#34353e",
+        "tonalRamp": [
+          "#242528",
+          "#3e3f47",
+          "#575965",
+          "#707285",
+          "#9193a1",
+          "#b3b4bc",
+          "#d4d4d8",
+          "#f2f2f3"
+        ]
+      },
+      "valley-blue": {
+        "role": "secondary",
+        "displayName": "Valley Blue",
+        "canonical": "#203d71",
+        "tonalRamp": [
+          "#192333",
+          "#273b5e",
+          "#31528c",
+          "#3867bd",
+          "#668bcc",
+          "#99afd6",
+          "#c8d2e4",
+          "#eff1f6"
+        ]
+      },
+      "foothill-dusk": {
+        "role": "neutral",
+        "displayName": "Foothill Dusk",
+        "canonical": "#1b2b33",
+        "tonalRamp": [
+          "#1f292d",
+          "#334751",
+          "#456777",
+          "#56879f",
+          "#7da2b5",
+          "#a7bdc8",
+          "#ced9de",
+          "#f0f3f4"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#444d51",
+        "tonalRamp": [
+          "#242728",
+          "#3e4447",
+          "#576165",
+          "#707e85",
+          "#919ca1",
+          "#b3b9bc",
+          "#d4d7d8",
+          "#f2f2f3"
+        ]
+      },
+      "quiet-slate": {
+        "role": "neutral",
+        "displayName": "Quiet Slate",
+        "canonical": "#6b7275",
+        "tonalRamp": [
+          "#252727",
+          "#404344",
+          "#5b6062",
+          "#757d80",
+          "#959b9d",
+          "#b5b9ba",
+          "#d5d7d7",
+          "#f2f2f3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fdfcf9",
+        "tonalRamp": [
+          "#322c1a",
+          "#5b4e2a",
+          "#877336",
+          "#b6983f",
+          "#c6b06c",
+          "#d3c59d",
+          "#e3ddc9",
+          "#f5f4ef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "#3e340f",
+          "#736012",
+          "#af8f0d",
+          "#f2c203",
+          "#f4cf3e",
+          "#eed881",
+          "#f0e6bd",
+          "#f9f6ec"
+        ]
+      },
+      "meadow": {
+        "role": "neutral",
+        "displayName": "Meadow",
+        "canonical": "#eff0e6",
+        "tonalRamp": [
+          "#2b2c20",
+          "#4c4e36",
+          "#6f734a",
+          "#92985c",
+          "#abb082",
+          "#c2c5aa",
+          "#dbddd0",
+          "#f4f4f1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcded3",
+        "tonalRamp": [
+          "#282a23",
+          "#47493b",
+          "#666a53",
+          "#858c69",
+          "#a1a68c",
+          "#bdbfb0",
+          "#d9dad3",
+          "#f3f3f1"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#c4c7bb",
+        "tonalRamp": [
+          "#272924",
+          "#45473e",
+          "#626657",
+          "#80866f",
+          "#9da290",
+          "#babdb2",
+          "#d7d9d4",
+          "#f3f3f2"
+        ]
+      },
+      "sky-selection": {
+        "role": "neutral",
+        "displayName": "Sky Selection",
+        "canonical": "#c6d9f1",
+        "tonalRamp": [
+          "#182534",
+          "#253f60",
+          "#2d598f",
+          "#3272c3",
+          "#6293d0",
+          "#97b4d8",
+          "#c7d4e6",
+          "#eef2f6"
+        ]
+      },
+      "tier-gold": {
+        "role": "tertiary",
+        "displayName": "Tier Gold",
+        "canonical": "#c9a54a",
+        "tonalRamp": [
+          "#332c1a",
+          "#5d4e28",
+          "#8a7133",
+          "#bb963a",
+          "#caae68",
+          "#d5c49a",
+          "#e4dcc8",
+          "#f6f4ef"
+        ]
+      },
+      "tier-silver": {
+        "role": "tertiary",
+        "displayName": "Tier Silver",
+        "canonical": "#a7aeb3",
+        "tonalRamp": [
+          "#252728",
+          "#3f4346",
+          "#585f64",
+          "#727c83",
+          "#929aa0",
+          "#b4b8bc",
+          "#d4d7d8",
+          "#f2f2f3"
+        ]
+      },
+      "tier-bronze": {
+        "role": "tertiary",
+        "displayName": "Tier Bronze",
+        "canonical": "#b9825a",
+        "tonalRamp": [
+          "#30251d",
+          "#563f2f",
+          "#7f593e",
+          "#ab734a",
+          "#be9374",
+          "#cdb4a2",
+          "#e1d5cc",
+          "#f5f2f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero title only; two lines rising out of masks."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The one introductory paragraph that inks in on scroll."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Fact values, tier names, FAQ questions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and answers, max 62ch."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero description and panel copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field names and countdown units."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Nav and footer wordmark, italic emphasis."
+      }
+    },
     "shadows": [
       {
-        "name": "button-hover",
-        "value": "0 12px 30px #284e6833",
-        "purpose": "Primary action hover lift."
+        "name": "card-float",
+        "value": "0 18px 40px -28px #151b2240, 0 2px 6px -2px #151b220d",
+        "purpose": "Facts card resting on the hero."
       },
       {
-        "name": "nav-scrolled",
-        "value": "0 1px 0 var(--line)",
-        "purpose": "Scrolled navigation edge."
+        "name": "hover-lift",
+        "value": "0 10px 20px -12px #22251f40",
+        "purpose": "Sponsor tiles under the pointer."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 6px 16px -6px #17201c4d",
+        "purpose": "Primary button hover."
+      },
+      {
+        "name": "nav-float",
+        "value": "0 3px 16px rgba(25, 28, 31, .06)",
+        "purpose": "Floating navigation pill."
       }
     ],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(.22, 1, .36, 1)",
-        "purpose": "Shared movement easing."
+        "name": "ease-out",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Entrances, presses, hovers and disclosures."
       },
       {
-        "name": "canvas-fade",
-        "value": "800ms",
-        "purpose": "ASCII first-frame fade."
+        "name": "ease-in-out",
+        "value": "cubic-bezier(.77, 0, .175, 1)",
+        "purpose": "On-screen movement such as the sliding tab surface."
+      },
+      {
+        "name": "press",
+        "value": "160ms scale(.97)",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "hero-entrance",
+        "value": "1.5s expo.out (GSAP)",
+        "purpose": "One load entrance: painting focuses, title rises, facts follow."
+      },
+      {
+        "name": "statement-ink",
+        "value": "scroll scrub 0.6 (GSAP ScrollTrigger)",
+        "purpose": "Statement words ink in as they pass mid-screen."
       }
     ],
     "breakpoints": [
       {
-        "name": "tablet",
-        "value": "900px"
+        "name": "lg",
+        "value": "1050px"
       },
       {
-        "name": "mobile",
+        "name": "md",
+        "value": "800px"
+      },
+      {
+        "name": "sm",
         "value": "650px"
+      },
+      {
+        "name": "xs",
+        "value": "480px"
       }
-    ],
-    "colorMeta": {
-      "paper": {
-        "displayName": "Paper",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0054 117.92)",
-          "oklch(26% 0.0054 117.92)",
-          "oklch(38% 0.0054 117.92)",
-          "oklch(49% 0.0054 117.92)",
-          "oklch(61% 0.0054 117.92)",
-          "oklch(72% 0.0054 117.92)",
-          "oklch(84% 0.0054 117.92)",
-          "oklch(95% 0.0054 117.92)"
-        ]
-      },
-      "ink": {
-        "displayName": "Ink",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0581 255.71)",
-          "oklch(26% 0.0581 255.71)",
-          "oklch(38% 0.0581 255.71)",
-          "oklch(49% 0.0581 255.71)",
-          "oklch(61% 0.0581 255.71)",
-          "oklch(72% 0.0581 255.71)",
-          "oklch(84% 0.0581 255.71)",
-          "oklch(95% 0.0581 255.71)"
-        ]
-      },
-      "blue": {
-        "displayName": "Blue",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(15% 0.1515 265.34)",
-          "oklch(26% 0.1515 265.34)",
-          "oklch(38% 0.1515 265.34)",
-          "oklch(49% 0.1515 265.34)",
-          "oklch(61% 0.1515 265.34)",
-          "oklch(72% 0.1515 265.34)",
-          "oklch(84% 0.1515 265.34)",
-          "oklch(95% 0.1515 265.34)"
-        ]
-      },
-      "muted": {
-        "displayName": "Muted",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0345 243.94)",
-          "oklch(26% 0.0345 243.94)",
-          "oklch(38% 0.0345 243.94)",
-          "oklch(49% 0.0345 243.94)",
-          "oklch(61% 0.0345 243.94)",
-          "oklch(72% 0.0345 243.94)",
-          "oklch(84% 0.0345 243.94)",
-          "oklch(95% 0.0345 243.94)"
-        ]
-      },
-      "line": {
-        "displayName": "Line",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0076 197.02)",
-          "oklch(26% 0.0076 197.02)",
-          "oklch(38% 0.0076 197.02)",
-          "oklch(49% 0.0076 197.02)",
-          "oklch(61% 0.0076 197.02)",
-          "oklch(72% 0.0076 197.02)",
-          "oklch(84% 0.0076 197.02)",
-          "oklch(95% 0.0076 197.02)"
-        ]
-      },
-      "sage": {
-        "displayName": "Rust",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(15% 0.1414 46.33)",
-          "oklch(26% 0.1414 46.33)",
-          "oklch(38% 0.1414 46.33)",
-          "oklch(49% 0.1414 46.33)",
-          "oklch(61% 0.1414 46.33)",
-          "oklch(72% 0.1414 46.33)",
-          "oklch(84% 0.1414 46.33)",
-          "oklch(95% 0.1414 46.33)"
-        ]
-      },
-      "hero-sky": {
-        "displayName": "Hero Sky",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0076 228.86)",
-          "oklch(26% 0.0076 228.86)",
-          "oklch(38% 0.0076 228.86)",
-          "oklch(49% 0.0076 228.86)",
-          "oklch(61% 0.0076 228.86)",
-          "oklch(72% 0.0076 228.86)",
-          "oklch(84% 0.0076 228.86)",
-          "oklch(95% 0.0076 228.86)"
-        ]
-      },
-      "blue-hover": {
-        "displayName": "Blue Hover",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.1347 265.17)",
-          "oklch(26% 0.1347 265.17)",
-          "oklch(38% 0.1347 265.17)",
-          "oklch(49% 0.1347 265.17)",
-          "oklch(61% 0.1347 265.17)",
-          "oklch(72% 0.1347 265.17)",
-          "oklch(84% 0.1347 265.17)",
-          "oklch(95% 0.1347 265.17)"
-        ]
-      },
-      "light-button": {
-        "displayName": "Light Button",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0113 141.26)",
-          "oklch(26% 0.0113 141.26)",
-          "oklch(38% 0.0113 141.26)",
-          "oklch(49% 0.0113 141.26)",
-          "oklch(61% 0.0113 141.26)",
-          "oklch(72% 0.0113 141.26)",
-          "oklch(84% 0.0113 141.26)",
-          "oklch(95% 0.0113 141.26)"
-        ]
-      },
-      "footer": {
-        "displayName": "Footer",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0346 207.37)",
-          "oklch(26% 0.0346 207.37)",
-          "oklch(38% 0.0346 207.37)",
-          "oklch(49% 0.0346 207.37)",
-          "oklch(61% 0.0346 207.37)",
-          "oklch(72% 0.0346 207.37)",
-          "oklch(84% 0.0346 207.37)",
-          "oklch(95% 0.0346 207.37)"
-        ]
-      },
-      "white": {
-        "displayName": "White",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.0000 89.88)",
-          "oklch(26% 0.0000 89.88)",
-          "oklch(38% 0.0000 89.88)",
-          "oklch(49% 0.0000 89.88)",
-          "oklch(61% 0.0000 89.88)",
-          "oklch(72% 0.0000 89.88)",
-          "oklch(84% 0.0000 89.88)",
-          "oklch(95% 0.0000 89.88)"
-        ]
-      }
-    }
+    ]
   },
   "components": [
     {
-      "name": "Primary action",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Registration action.",
-      "html": "<a class=\"ds-button\" href=\"#register\">Register <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a>",
-      "css": ".ds-button{display:inline-flex;align-items:center;gap:28px;min-height:52px;padding:13px 26px;border:1px solid var(--blue,#284e68);border-radius:28px;background:var(--blue,#284e68);color:white;font:500 15px/1.4 var(--sans,Inter,Arial,sans-serif);text-decoration:none;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}.ds-button:hover{background:#29495e;transform:translateY(-2px);box-shadow:0 12px 30px #284e6833}.ds-button:focus-visible{outline:2px solid var(--blue,#284e68);outline-offset:5px}"
+      "description": "Register and every primary action.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Register <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 28px; min-height: 50px; padding: 13px 22px; border: 1px solid #252630; border-radius: 7px; background: #252630; color: #fffefa; font: 500 16px/1.4 roc-grotesk, Arial, sans-serif; text-decoration: none; transition: background-color .2s ease, box-shadow .2s ease, transform .16s cubic-bezier(.23,1,.32,1); } .ds-btn svg { transition: transform .25s cubic-bezier(.23,1,.32,1); } .ds-btn:hover { background: #34353e; box-shadow: 0 6px 16px -6px #17201c4d; } .ds-btn:hover svg { transform: translate(2px,-2px); } .ds-btn:active { transform: scale(.97); } .ds-btn:focus-visible { outline: 3px solid #203d71; outline-offset: 5px; }"
     },
     {
-      "name": "Light action",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-light",
-      "description": "Action on dark sections.",
-      "html": "<a class=\"ds-button ds-light\" href=\"#register\">Register</a>",
-      "css": ".ds-button{display:inline-flex;align-items:center;gap:28px;min-height:52px;padding:13px 26px;border:1px solid var(--blue,#284e68);border-radius:28px;background:var(--blue,#284e68);color:white;font:500 15px/1.4 var(--sans,Inter,Arial,sans-serif);text-decoration:none;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}.ds-button:hover{background:#29495e;transform:translateY(-2px);box-shadow:0 12px 30px #284e6833}.ds-button:focus-visible{outline:2px solid var(--blue,#284e68);outline-offset:5px}.ds-light{background:#e5ebe4;border-color:#e5ebe4;color:#2d4362}.ds-light:hover{background:white;box-shadow:0 12px 30px #0003}"
+      "refersTo": "button-secondary",
+      "description": "Join Discord and secondary actions beside a primary.",
+      "html": "<a class=\"ds-btn-2\" href=\"#\">Join our Discord</a>",
+      "css": ".ds-btn-2 { display: inline-flex; align-items: center; min-height: 50px; padding: 13px 22px; border: 1px solid #a9afa6; border-radius: 7px; background: #f7f7f2; color: #252630; font: 500 16px/1.4 roc-grotesk, Arial, sans-serif; text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease, transform .16s cubic-bezier(.23,1,.32,1); } .ds-btn-2:hover { background: #fffefa; border-color: #252630; box-shadow: 0 6px 16px -8px #17201c33; } .ds-btn-2:active { transform: scale(.97); } .ds-btn-2:focus-visible { outline: 3px solid #203d71; outline-offset: 5px; }"
     },
     {
-      "name": "Floating navigation",
-      "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Paper navigation with registration action.",
-      "html": "<nav class=\"ds-nav\"><strong>Almaden Hacks</strong><a href=\"#about\">The experience</a><a href=\"#faq\">FAQ</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:28px;height:64px;padding:0 24px;border:1px solid #b7c8d0;border-radius:16px;background:#fafaf6f5;color:var(--ink,#19374b);font:14px var(--sans,Inter,Arial,sans-serif)}.ds-nav strong{font-size:18px;font-weight:650;letter-spacing:-.03em}.ds-nav a{color:inherit;text-decoration:none}.ds-nav a:hover{color:var(--blue,#284e68);text-decoration:underline;text-underline-offset:6px}.ds-nav a:focus-visible{outline:2px solid var(--blue,#284e68);outline-offset:5px}"
-    },
-    {
-      "name": "Sponsor container",
+      "name": "Facts Card",
       "kind": "card",
-      "refersTo": "",
-      "description": "A fine bordered identity container.",
-      "html": "<a class=\"ds-sponsor\" href=\"#sponsors\"><strong>Sponsor name</strong><span>Supporting local builders</span></a>",
-      "css": ".ds-sponsor{display:flex;flex-direction:column;justify-content:space-between;min-height:156px;padding:24px;border:1px solid var(--line,#dce3df);border-radius:12px;color:var(--ink,#19374b);font:16px/1.5 var(--sans,Inter,Arial,sans-serif);text-decoration:none;transition:border-color .2s}.ds-sponsor strong{font-size:28px;font-weight:500}.ds-sponsor:hover{border-color:var(--blue,#284e68)}.ds-sponsor:focus-visible{outline:2px solid var(--blue,#284e68);outline-offset:5px}"
+      "refersTo": "facts-card",
+      "description": "Date, time, location and countdown on the hero's foot.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Date</dt><dd>Saturday, June 5, 2027</dd></div><div><dt>Time</dt><dd>8:00 AM Pacific</dd></div><div><dt>Location</dt><dd>Almaden Valley, San Jose</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid #dcded3; border-radius: 14px; background: #fffefa; box-shadow: 0 18px 40px -28px #151b2240, 0 2px 6px -2px #151b220d; font-family: roc-grotesk, Arial, sans-serif; } .ds-facts > div { padding: 22px 26px; } .ds-facts > div + div { border-left: 1px solid #dcded3; } .ds-facts dt { color: #6b7275; font-size: 14px; } .ds-facts dd { margin: 6px 0 0; color: #151b22; font-size: 20px; font-weight: 550; letter-spacing: -.025em; }"
     },
     {
-      "name": "FAQ disclosure",
+      "name": "Sponsor Tile",
+      "kind": "card",
+      "refersTo": "sponsor-tile",
+      "description": "Linked sponsor logo tile; lifts under the pointer.",
+      "html": "<ul class=\"ds-tiles\"><li><a class=\"ds-tile\" href=\"#\">Sponsor</a></li></ul>",
+      "css": ".ds-tiles { list-style: none; margin: 0; padding: 0; } .ds-tile { display: flex; align-items: center; justify-content: center; min-height: 118px; min-width: 200px; border: 1px solid #deded4; border-radius: 10px; background: #fffef9; color: #22251f; font: 500 16px roc-grotesk, Arial, sans-serif; text-decoration: none; transition: background-color .18s ease, border-color .18s ease, box-shadow .25s cubic-bezier(.23,1,.32,1), transform .25s cubic-bezier(.23,1,.32,1); } .ds-tiles li:hover .ds-tile { transform: translateY(-2px); background: #f6f5ee; border-color: #b9bcb0; box-shadow: 0 10px 20px -12px #22251f40; } .ds-tile:active { transform: scale(.98); } .ds-tile:focus-visible { outline: 2px solid #22251f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "custom",
+      "refersTo": "experience-panel",
+      "description": "Software / Hardware / Teams selector with one sliding surface.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" style=\"--active:0\"><span class=\"ds-tabs-ind\"></span><button role=\"tab\" aria-selected=\"true\">Software</button><button role=\"tab\" aria-selected=\"false\">Hardware</button><button role=\"tab\" aria-selected=\"false\">Teams</button></div>",
+      "css": ".ds-tabs { position: relative; display: flex; gap: 8px; padding: 10px; width: 520px; border: 1px solid #dcded3; border-radius: 14px; background: #fdfcf9; } .ds-tabs-ind { position: absolute; top: 10px; bottom: 10px; left: 10px; width: calc((100% - 36px) / 3); border-radius: 9px; background: #fffefa; box-shadow: inset 0 0 0 1px #dcded3, 0 2px 6px -2px #151b221a; transform: translateX(calc(var(--active) * (100% + 8px))); transition: transform .32s cubic-bezier(.77,0,.175,1); } .ds-tabs button { position: relative; z-index: 1; flex: 1; min-height: 56px; border: 0; border-radius: 9px; background: transparent; color: #6b7275; font: 500 18px roc-grotesk, Arial, sans-serif; cursor: pointer; } .ds-tabs button[aria-selected=true], .ds-tabs button:hover { color: #151b22; } .ds-tabs button:focus-visible { outline: 3px solid #203d71; outline-offset: -4px; }"
+    },
+    {
+      "name": "Navigation Pill",
+      "kind": "nav",
+      "refersTo": "nav-shell",
+      "description": "Floating site navigation with serif wordmark and Register.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">Almaden Hacks</a><a class=\"ds-nav-link\" data-active href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Sponsors</a><a class=\"ds-nav-cta\" href=\"#\">Register</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 5px; padding: 8px 9px; border: 1px solid rgba(35,39,43,.13); border-radius: 12px; background: rgba(250,250,248,.9); box-shadow: 0 3px 16px rgba(25,28,31,.06); font: 500 15px roc-grotesk, Arial, sans-serif; color: #172230; } .ds-nav-brand { padding: 0 12px; font: 400 29px/1 'Instrument Serif', Georgia, serif; letter-spacing: -.035em; color: inherit; text-decoration: none; } .ds-nav-link { padding: 12px; border-radius: 8px; color: inherit; text-decoration: none; transition: background-color .18s ease; } .ds-nav-link:hover, .ds-nav-link[data-active] { background: rgba(34,47,38,.06); } .ds-nav-link[data-active] { box-shadow: inset 0 0 0 1px rgba(35,39,43,.13); } .ds-nav-cta { margin-left: 5px; padding: 12px 18px; border-radius: 7px; background: #24282e; color: #fffdf7; text-decoration: none; } .ds-nav-cta:hover { background: #39414b; }"
+    },
+    {
+      "name": "FAQ Row",
       "kind": "custom",
       "refersTo": "",
-      "description": "Native expandable question and answer.",
-      "html": "<details class=\"ds-faq\"><summary>Who can attend?<span>+</span></summary><p>High school students are welcome.</p></details>",
-      "css": ".ds-faq{border-top:1px solid var(--line,#dce3df);border-bottom:1px solid var(--line,#dce3df);font:16px/1.65 var(--sans,Inter,Arial,sans-serif);color:var(--ink,#19374b)}.ds-faq summary{display:flex;justify-content:space-between;padding:26px 0;list-style:none;cursor:pointer;font-size:18px;font-weight:500}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:hover{color:var(--blue,#284e68)}.ds-faq summary span{font-size:26px;color:#526773;transition:transform .4s cubic-bezier(.22,1,.36,1)}.ds-faq[open] summary span{transform:rotate(45deg)}.ds-faq p{padding:0 40px 28px 0;margin:0;color:var(--muted,#42545e)}.ds-faq summary:focus-visible{outline:2px solid var(--blue,#284e68);outline-offset:5px}"
+      "description": "Native disclosure on a hairline row with a rotating plus.",
+      "html": "<details class=\"ds-faq\"><summary>Do I need a team?<svg width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></summary><p>Come with friends or meet teammates at the event.</p></details>",
+      "css": ".ds-faq { width: 520px; border-block: 1px solid #dcded3; font-family: roc-grotesk, Arial, sans-serif; } .ds-faq summary { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; list-style: none; font-size: 20px; font-weight: 500; color: #151b22; cursor: pointer; transition: color .2s ease; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:hover { color: #203d71; } .ds-faq svg { color: #6b7275; transition: transform .3s cubic-bezier(.23,1,.32,1); } .ds-faq[open] svg { transform: rotate(45deg); color: #151b22; } .ds-faq p { margin: 0; padding: 0 40px 26px 0; color: #444d51; font-size: 17px; line-height: 1.6; } .ds-faq summary:focus-visible { outline: 3px solid #203d71; outline-offset: 5px; }"
     }
   ],
   "narrative": {
-    "northStar": "Student energy in the valley",
-    "overview": "A bold student event identity grounded in Almaden Valley. Stacked Inter headlines and a floating paper navigation establish a clear, welcoming hierarchy; layered valley hills and animated ASCII horses retain the site\u2019s local character. Instrument Serif provides a warm closing accent.",
+    "northStar": "The Valley Field Guide",
+    "overview": "Almaden Hacks reads like a well-made field guide to one Saturday in Almaden Valley: calm editorial pages laid over a single painted landscape. The original illustration (cornflower sky, blue foothills, golden grass, a California oak, three students at a picnic table) carries the whole first screen; everything after it is warm ivory paper, ink-dark type and thin hairlines. Information is clear, plates are framed, and nothing hurries the reader.\n\nDensity is generous. Each section takes roughly one screen, headings are large and balanced, and supporting text stays near-black so it is readable on the warm paper. Colour is quiet on purpose: the painting supplies the colour, the interface supplies the order.\n\nMotion is rehearsed, not scattered. The hero enters once on load, one statement paragraph inks in as it scrolls past, and the footer wordmark sets itself letter by letter. Everything else is feedback: presses, lifts, a sliding tab surface and disclosures that ease open.",
     "keyCharacteristics": [
-      "Bold stacked event typography.",
-      "Pale sky, paper surfaces, and blue-green landscape layers.",
-      "Animated ASCII artwork with restrained sage accents."
+      "One painted landscape, only in the hero; the mobile hero uses its own portrait composition so all three students stay visible.",
+      "Roc Grotesk for the interface and headlines; Instrument Serif only for the wordmark and occasional italic emphasis.",
+      "Ivory paper, ink text, hairline borders; one dark band (the closing call) per page.",
+      "Every section on one shared content measure, so left and right edges line up down the page.",
+      "No eyebrow labels above headings, no heading scramble effects, no glass decoration."
     ],
-    "rules": [],
+    "rules": [
+      {
+        "name": "The Painting Owns the Colour Rule",
+        "body": "Saturated colour comes from the illustration and from sponsors' own logos. Interface colour stays in ink, paper and hairline.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Dark Ground Rule",
+        "body": "A page carries one dark band at most, and it is the closing call to act.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Is a Signature Rule",
+        "body": "Instrument Serif marks the name and the occasional italic phrase. It never sets body copy or section headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No kicker or label above a heading. The heading carries its own weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest. Shadows appear on the one floating card and as a response to state.",
+        "section": "elevation"
+      }
+    ],
     "dos": [
-      "Do preserve the valley hills, animated ASCII horses, and their existing colors.",
-      "Do use bold Inter for the event title and section hierarchy.",
-      "Do reserve Instrument Serif for editorial accents.",
-      "Do retain visible keyboard focus and reduced-motion behavior."
+      "**Do** keep the painted valley as the hero and the only illustration on the home page.",
+      "**Do** put every section on the shared content measure so edges line up.",
+      "**Do** show hard facts (date, time, place) inside the first screen.",
+      "**Do** give every button, tile and card visible hover and press feedback, gated to pointer devices for movement.",
+      "**Do** keep content visible by default and give every animation a reduced-motion path.",
+      "**Do** keep all event descriptions, FAQs, sponsor data, outbound links and footer credits factual; mark nothing as confirmed that is not."
     ],
     "donts": [
-      "Don\u2019t replace the local landscape with generic event artwork.",
-      "Don\u2019t apply the serif accent to the main event title.",
-      "Don\u2019t wrap experience copy in elevated cards; its artwork supplies the container."
+      "**Don't** add eyebrow labels, section numbers or heading scramble effects.",
+      "**Don't** fade in every section on scroll; the page has one statement moment and one footer moment.",
+      "**Don't** use Unicode glyphs or emoji as icons; use the shared stroke icon set.",
+      "**Don't** add a second dark band or saturated interface colour.",
+      "**Don't** invent venues, schedules, prizes or other event commitments.",
+      "**Don't** embed the Luma checkout; Register and Discord open in new tabs."
     ]
   }
 }

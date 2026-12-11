@@ -1,61 +1,106 @@
+/* Logo belt: full page width on a meadow band, edges fading into the paper. */
+.cycle {
+  --sponsor-ink: #22251f;
+  --sponsor-muted: #5d6158;
+  --sponsor-line: #deded4;
+  --sponsor-paper: #fffef9;
+  color: var(--sponsor-muted);
+  font-size: 15px;
+}
+
+.cycleWindow {
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+  padding-block: 18px;
+  border-block: 1px solid var(--sponsor-line);
+  background: var(--meadow);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+.cycleTrack {
+  display: flex;
+  width: max-content;
+  animation: sponsor-cycle 34s linear infinite;
+}
+.cycleTrack:nth-child(2) { animation-direction: reverse; }
+.cycleGroup { display: flex; flex: none; gap: 12px; padding-inline-end: 12px; }
+
+.cycleMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: clamp(140px, 14vw, 188px);
+  min-height: 68px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--sponsor-paper);
+  box-shadow: 0 1px 2px #22251f12;
+  color: var(--sponsor-ink);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.cycleMark[data-dark="true"] { background: #000; }
+.cycleMark img { width: 100%; max-width: 132px; height: 36px; object-fit: contain; }
+.cycleMark:has(span) img { flex: none; width: 28px; height: 28px; }
+
+.cycleBar { display: flex; justify-content: flex-end; margin-top: 6px; }
+.cycleToggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; user-select: none; }
+.cycleToggle:hover { color: var(--sponsor-ink); }
+/* A small switch: the track darkens and the knob slides when the belt is paused. */
+.cyclePause { position: relative; flex: none; width: 30px; height: 18px; margin: 0; border-radius: 999px; background: var(--sponsor-line); appearance: none; cursor: pointer; transition: background-color .2s ease; }
+.cyclePause::before { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--sponsor-paper); box-shadow: 0 1px 2px #22251f33; transition: transform .22s var(--ease-out); }
+.cyclePause:checked { background: var(--sponsor-ink); }
+.cyclePause:checked::before { transform: translateX(12px); }
+.cyclePause:focus-visible { outline: 2px solid var(--sponsor-ink); outline-offset: 3px; }
+
+.cycle:has(.cyclePause:checked) .cycleTrack,
+.cycleWindow:hover .cycleTrack { animation-play-state: paused; }
+
+@keyframes sponsor-cycle { to { transform: translateX(-33.3333333333%); } }
+
+/* Tiers: one row per tier, label column on the left, tiles sized by tier. */
 .tiers {
   --sponsor-ink: #22251f;
   --sponsor-muted: #5d6158;
   --sponsor-line: #deded4;
   --sponsor-paper: #fffef9;
-  --sponsor-hover: #f2f1e8;
-  --sponsor-dark: #000;
-  --sponsor-light: #fff;
-  margin-top: 28px;
+  --sponsor-hover: #f6f5ee;
+  margin-top: clamp(28px, 4vw, 48px);
   color: var(--sponsor-ink);
 }
-
-.note { margin: 0 0 20px; color: var(--sponsor-muted); font-size: 14px; line-height: 1.5; }
 .tier {
   --tile-height: 100px;
-  --logo-height: 44px;
-  --logo-width: 174px;
-  --icon-size: 36px;
+  --logo-height: 40px;
+  --logo-width: 168px;
+  --icon-size: 34px;
   --name-size: 15px;
-  display: grid; grid-template-columns: 106px minmax(0, 1fr); gap: 22px; align-items: start;
+  --tier-mark: #b9825a;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-block: 28px;
+  border-top: 1px solid var(--sponsor-line);
 }
-.tier[data-tier="Partners"] {
-  --tile-height: 184px;
-  --logo-height: 82px;
-  --logo-width: 300px;
-}
-.tier[data-tier="Gold"] {
-  --tile-height: 152px;
-  --logo-height: 64px;
-  --logo-width: 240px;
-  --icon-size: 52px;
-  --name-size: 24px;
-}
-.tier[data-tier="Silver"] {
-  --tile-height: 118px;
-  --logo-height: 48px;
-  --logo-width: 186px;
-  --icon-size: 38px;
-  --name-size: 16px;
-}
-.tier[data-tier="Bronze"] {
-  --tile-height: 92px;
-  --logo-height: 36px;
-  --logo-width: 146px;
-}
+.tier[data-tier="Partners"] { --tile-height: 196px; --logo-height: 84px; --logo-width: 310px; --tier-mark: var(--ink); }
+.tier[data-tier="Gold"] { --tile-height: 156px; --logo-height: 62px; --logo-width: 236px; --icon-size: 52px; --name-size: 24px; --tier-mark: #c9a54a; }
+.tier[data-tier="Silver"] { --tile-height: 118px; --logo-height: 46px; --logo-width: 180px; --icon-size: 38px; --name-size: 16px; --tier-mark: #a7aeb3; }
 .tier[data-tier="Partners"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tier[data-tier="Gold"] .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.tier[data-tier="Bronze"] .grid { width: 90%; }
-.tier + .tier { margin-top: 12px; }
-.tierTitle { margin: 26px 0 0; font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tierTitle { display: flex; align-items: center; gap: 10px; margin: 0; padding-top: 6px; font-family: inherit; font-size: 17px; font-weight: 550; line-height: 1.4; letter-spacing: -.01em; }
+/* A small metal swatch names the tier at a glance without competing with the logos. */
+.tierMark { width: 10px; height: 10px; border-radius: 50%; background: var(--tier-mark); box-shadow: inset 0 0 0 1px #00000014; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
 .grid > li { min-width: 0; }
-.tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--tile-height); height: 100%; padding: 14px 12px; border: 1px solid var(--sponsor-line); border-radius: 5px; background: var(--sponsor-paper); transition: background-color .18s ease, border-color .18s ease, box-shadow .25s var(--ease-out), transform .25s var(--ease-out); }
-.tile:hover { background: var(--sponsor-hover); border-color: var(--sponsor-muted); }
+
+.tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--tile-height); height: 100%; padding: 14px 12px; border: 1px solid var(--sponsor-line); border-radius: 10px; background: var(--sponsor-paper); transition: background-color .18s ease, border-color .18s ease, box-shadow .25s var(--ease-out), transform .25s var(--ease-out); }
+.tile:hover { background: var(--sponsor-hover); border-color: #b9bcb0; }
 .tile:active { transform: scale(.98); transition-duration: .12s; }
 /* The list item stays put as the hover target while the tile lifts, so edges never flicker. */
 @media (hover: hover) and (pointer: fine) {
-  .grid > li:hover .tile { transform: translateY(-2px); box-shadow: 0 8px 18px -10px #22251f40; }
+  .grid > li:hover .tile { transform: translateY(-2px); box-shadow: 0 10px 20px -12px #22251f40; }
   .grid > li:hover .tile:active { transform: translateY(-2px) scale(.98); }
 }
 .tile:focus-visible { outline: 2px solid var(--sponsor-ink); outline-offset: 3px; }
@@ -65,160 +110,41 @@
 .icon span { font-size: var(--name-size); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
 .wordmark { height: var(--logo-height); }
 .wordmark img { width: 100%; max-width: var(--logo-width); height: var(--logo-height); object-fit: contain; }
-.featured, .featured:hover { background: var(--sponsor-dark); border-color: var(--sponsor-dark); color: var(--sponsor-light); overflow: hidden; }
+.featured, .featured:hover { background: #000; border-color: #000; color: #fff; overflow: hidden; }
 .featured .identity { height: var(--logo-height); }
 .featured img { width: 100%; height: var(--logo-height); max-width: var(--logo-width); object-fit: contain; }
 .darkMark { padding: 4px; border-radius: 3px; background: var(--sponsor-ink); }
-.pending { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; color: var(--sponsor-muted); font-size: 12px; line-height: 1.3; }
-.invite { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--sponsor-line); font-size: 16px; line-height: 1.5; }
-.invite p { margin: 0; color: var(--sponsor-muted); }
-.invite a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--sponsor-line); transition: text-decoration-color .18s; }
-.invite a:hover { text-decoration-color: currentColor; }
-.invite a:focus-visible { outline: 2px solid var(--sponsor-ink); outline-offset: 4px; }
+/* The official Scrimba wordmark is white; retain its intended dark surface. */
+.tile:has(img[alt="Scrimba"]), .tile:has(img[alt="Scrimba"]):hover { background: var(--sponsor-ink); border-color: var(--sponsor-ink); }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Sponsorship invitation: one meadow panel that closes the section. */
+.invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; margin-top: 28px; padding: clamp(28px, 3.6vw, 44px); border-radius: 14px; background: var(--meadow); }
+.invite h3 { margin: 0 0 8px; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.04em; }
+.invite p { margin: 0; color: var(--muted); font-size: 17px; }
+.inviteActions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tier { grid-template-columns: 90px minmax(0, 1fr); gap: 16px; }
+  .tier { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
 }
-
 @media (max-width: 650px) {
-  .tier { display: block; }
-  .tier + .tier { margin-top: 22px; }
-  .tierTitle { margin: 0 0 10px; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tier { display: block; padding-block: 22px; }
+  .tierTitle { margin: 0 0 12px; padding: 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .tier[data-tier="Partners"] .grid { grid-template-columns: minmax(0, 1fr); }
+  .tier[data-tier="Partners"] { --tile-height: 150px; --logo-height: 70px; }
   .tier[data-tier="Gold"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tier[data-tier="Gold"] { --icon-size: 36px; --name-size: 17px; }
+  .tier[data-tier="Gold"] { --tile-height: 128px; --logo-height: 44px; --icon-size: 36px; --name-size: 17px; }
   .tier[data-tier="Silver"] { --icon-size: 34px; --name-size: 15px; }
+  .inviteActions, .inviteActions > * { width: 100%; }
+  .inviteActions > * { justify-content: space-between; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .tile, .invite a { transition: none; }
+  .tile { transition: none; }
   .tile:active, .grid > li:hover .tile { transform: none; }
-}
-
-/* The official Scrimba wordmark is white; retain its intended dark surface. */
-.tile:has(img[alt="Scrimba"]), .tile:has(img[alt="Scrimba"]):hover { background: var(--sponsor-ink); border-color: var(--sponsor-ink); }
-
-.cycle {
-  margin-bottom: clamp(24px, 4vw, 44px);
-  font-size: 0.875rem;
-  color: var(--sponsor-muted);
-}
-
-.cycleToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  cursor: pointer;
-  user-select: none;
-}
-.cycleToggle:hover { color: var(--sponsor-ink); }
-/* A small switch: the track darkens and the knob slides when the marquee is paused. */
-.cyclePause {
-  position: relative;
-  flex: none;
-  width: 30px;
-  height: 18px;
-  margin: 0;
-  border-radius: 999px;
-  background: var(--sponsor-line);
-  appearance: none;
-  cursor: pointer;
-  transition: background-color .2s ease;
-}
-.cyclePause::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--sponsor-paper);
-  box-shadow: 0 1px 2px #22251f33;
-  transition: transform .22s var(--ease-out);
-}
-.cyclePause:checked { background: var(--sponsor-ink); }
-.cyclePause:checked::before { transform: translateX(12px); }
-.cyclePause:focus-visible { outline: 2px solid var(--sponsor-ink); outline-offset: 3px; }
-
-.cycleWindow {
-  display: grid;
-  gap: 12px;
-  overflow: hidden;
-  margin-top: 4px;
-  padding-block: 16px;
-  border-block: 1px solid var(--sponsor-line);
-  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-}
-
-.cycleTrack {
-  display: flex;
-  width: max-content;
-  animation: sponsor-cycle 26s linear infinite;
-}
-
-.cycleTrack:nth-child(2) {
-  animation-direction: reverse;
-}
-
-.cycleGroup {
-  display: flex;
-  flex: none;
-  gap: 16px;
-  padding-inline-end: 16px;
-}
-
-.cycleMark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: clamp(128px, 15vw, 174px);
-  min-height: 64px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: var(--sponsor-paper);
-  color: var(--sponsor-ink);
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.cycleMark[data-dark="true"] {
-  background: var(--sponsor-dark);
-}
-
-.cycleMark img {
-  width: 100%;
-  max-width: 126px;
-  height: 36px;
-  object-fit: contain;
-}
-
-.cycleMark:has(span) img {
-  flex: none;
-  width: 28px;
-  height: 28px;
-}
-
-.cycle:has(.cyclePause:checked) .cycleTrack,
-.cycleWindow:hover .cycleTrack {
-  animation-play-state: paused;
-}
-
-@keyframes sponsor-cycle {
-  to { transform: translateX(-33.3333333333%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cycle { display: none; }
   .cycleTrack { animation: none; }
-}
-
-.invite a :global(.icon) { transition: transform .25s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) {
-  .invite a:hover :global(.icon) { transform: translate(2px, -2px); }
+  .cycleWindow { overflow-x: auto; mask-image: none; }
+  .cycleTrack .cycleGroup:nth-child(n + 2) { display: none; }
+  .cycleBar { display: none; }
 }

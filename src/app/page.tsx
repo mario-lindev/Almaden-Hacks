@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import EventActions from "@/components/EventActions";
 import Sponsors from "@/components/Sponsors";
 import Experience from "@/components/Experience";
+import Statement from "@/components/Statement";
 import { EVENT_LINKS } from "@/lib/event";
 import Icon from "@/components/Icon";
 import HeroMotion from "@/components/HeroMotion";
@@ -17,6 +18,9 @@ const faqs = [
   ["Will there be hardware?", "Yes! Hardware will be part of Almaden Hacks, alongside software projects. Details on available equipment and materials are coming soon."],
   ["Can I help or sponsor?", "Yes. Read our sponsor prospectus for ways to contribute funding, tools, hardware, food, or mentoring. Financial contributions can be coordinated through our HCB page."],
 ];
+
+const STATEMENT = "Almaden Hacks is a one-day high school hackathon in San Jose. Meet other students, form a team, and build a software or hardware project. All experience levels welcome.";
+
 export default function Home() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a><Nav /><HeroMotion />
@@ -26,36 +30,54 @@ export default function Home() {
           <Image className="hero-backdrop" src="/art/almaden-panorama.webp" alt="" fill priority unoptimized sizes="100vw" />
         </picture>
         <div className="hero-copy">
-          <div className="hero-title-lockup"><h1 id="hero-title" aria-label="Almaden Hacks" data-enter><span className="hero-line"><span>Almaden</span></span><span className="hero-line"><span className="hero-last-line">Hacks</span></span></h1></div>
+          <h1 id="hero-title" aria-label="Almaden Hacks" data-enter><span className="hero-line"><span>Almaden</span></span><span className="hero-line"><span>Hacks</span></span></h1>
           <p className="hero-description" data-enter>A high school hackathon for software and hardware projects in San Jose.</p>
           <div className="hero-actions" data-enter><EventActions /><EventActions kind="discord" className="button button-secondary" /></div>
         </div>
       </section>
 
-      <section className="event-bar section-wrap" aria-label="Event details">
-        <div className="event-date"><time dateTime="2027-06-05T08:00:00-07:00">June 5, 2027</time><p>8:00 AM Pacific · Almaden Valley, San Jose</p></div>
-        <Clock />
+      <dl className="facts wrap" aria-label="Event details" data-enter>
+        <div><dt>Date</dt><dd><time dateTime="2027-06-05">Saturday, June 5, 2027</time></dd></div>
+        <div><dt>Time</dt><dd><time dateTime="2027-06-05T08:00:00-07:00">8:00 AM Pacific</time></dd></div>
+        <div><dt>Location</dt><dd>Almaden Valley, San Jose</dd></div>
+        <div><dt>Starts in</dt><dd><Clock /></dd></div>
+      </dl>
+
+      <section className="statement-section wrap" id="about" aria-labelledby="about-title">
+        <h2 id="about-title" className="visually-hidden">About Almaden Hacks</h2>
+        <Statement text={STATEMENT} />
+        <div className="statement-links">
+          <a className="text-link" href={EVENT_LINKS.discord} target="_blank" rel="noreferrer">Join the Discord <Icon name="arrow-up-right" /></a>
+          <Link className="text-link" href="/team">Meet the organizers <Icon name="arrow-up-right" /></Link>
+        </div>
       </section>
 
-      <section className="about section-wrap" id="about" aria-labelledby="about-title">
-        <div className="about-grid">
-          <h2 id="about-title">Software, hardware,<br />and students who build.</h2>
-          <div className="about-copy"><p>Meet other high school students and build a software or hardware project. All experience levels welcome.</p><a className="text-link" href={EVENT_LINKS.discord} target="_blank" rel="noreferrer">Join the Discord <Icon name="arrow-up-right" /></a></div>
-        </div>
+      <section className="build wrap" aria-labelledby="build-title">
+        <div className="section-head"><h2 id="build-title">Software, hardware,<br />and students who build.</h2></div>
         <Experience />
       </section>
 
-      <section className="sponsors section-wrap" id="sponsors" aria-labelledby="sponsors-title">
-        <div className="sponsor-heading"><h2 id="sponsors-title">Partners &amp; Sponsors</h2><p>Prizes, tools, and support for Almaden Hacks.</p></div>
+      <section className="sponsors" id="sponsors" aria-labelledby="sponsors-title">
+        <div className="section-head wrap"><h2 id="sponsors-title">Partners &amp; Sponsors</h2><p>Prizes, tools, and support for Almaden Hacks.</p></div>
         <Sponsors />
-        <Link className="text-link" href="/sponsor" style={{ marginTop: 28 }}>Become a sponsor · Read the prospectus <Icon name="arrow-up-right" /></Link>
       </section>
 
       <section className="faq section-wrap" id="faq" aria-labelledby="faq-title">
-        <div className="faq-intro"><h2 id="faq-title">A few things<br />to know.</h2></div>
+        <div className="faq-intro">
+          <h2 id="faq-title">A few things<br />to know.</h2>
+          <p>Anything else? Ask the organizers directly.</p>
+          <a className="text-link" href={EVENT_LINKS.discord} target="_blank" rel="noreferrer">Ask in Discord <Icon name="arrow-up-right" /></a>
+        </div>
         <div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<Icon name="plus" className="icon faq-icon" /></summary><p>{answer}</p></details>)}</div>
       </section>
 
+      <section className="closing" aria-labelledby="closing-title">
+        <h2 id="closing-title">Big ideas<br /><em>start here.</em></h2>
+        <div>
+          <p>Saturday, June 5, 2027 · 8:00 AM Pacific<br />Almaden Valley, San Jose</p>
+          <div className="actions"><EventActions className="button button-light" /><EventActions kind="discord" className="button button-outline-light" /></div>
+        </div>
+      </section>
     </main>
     <footer className="footer">
       <FooterWordmark />

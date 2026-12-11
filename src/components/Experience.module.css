@@ -1,12 +1,11 @@
 .experience {
-  margin-top: 48px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--surface);
 }
 
-.tabs { --tab-gap: 14px; --tab-pad: 20px; position: relative; display: flex; gap: var(--tab-gap); padding: var(--tab-pad); }
+.tabs { --tab-gap: 8px; --tab-pad: 10px; position: relative; display: flex; gap: var(--tab-gap); padding: var(--tab-pad); border-bottom: 1px solid var(--line); background: var(--paper); }
 /* One shared surface slides between tabs, so the selection reads as a single object moving. */
 .indicator {
   position: absolute;
@@ -14,9 +13,9 @@
   bottom: var(--tab-pad);
   left: var(--tab-pad);
   width: calc((100% - 2 * var(--tab-pad) - 2 * var(--tab-gap)) / 3);
-  border-radius: 8px;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px #1d22200d;
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 2px 6px -2px #151b221a;
   transform: translateX(calc(var(--active) * (100% + var(--tab-gap))));
   transition: transform .32s var(--ease-in-out);
 }
@@ -24,45 +23,47 @@
   flex: 1;
   position: relative;
   z-index: 1;
-  min-height: 72px;
-  padding: 18px 24px;
+  min-height: 60px;
+  padding: 14px 20px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
-  color: var(--muted);
+  color: var(--quiet);
   font-size: 18px;
   font-weight: 500;
+  letter-spacing: -.01em;
   transition: color .18s ease, background-color .18s ease;
 }
 .tab:hover { color: var(--ink); }
-.tab[aria-selected="false"]:hover { background: #f6f5ef99; }
+.tab[aria-selected="false"]:hover { background: #eff0e699; }
 .tab[aria-selected="true"] { color: var(--ink); }
-.tab:focus-visible { z-index: 1; outline-offset: -5px; }
-.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 40px; align-items: center; }
+.tab:active { transform: scale(.98); }
+.tab:focus-visible { z-index: 2; outline-offset: -4px; }
+
+.panel { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 56px); align-items: stretch; padding: clamp(14px, 1.6vw, 20px); }
 .panel:focus-visible { outline-offset: -5px; }
-.copy { padding: 12px 0 12px 12px; }
-.copy h3 { margin: 0 0 22px; font-size: clamp(30px, 3.6vw, 48px); }
-.copy p { max-width: 360px; margin: 0 0 32px; color: var(--muted); font-size: 22px; line-height: 1.5; }
-.art { width: 100%; aspect-ratio: 1.15; overflow: hidden; border-radius: 5px; background: transparent; }
+.copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 3.2vw, 44px); }
+.copy h3 { margin: 0 0 18px; font-size: clamp(40px, 4.6vw, 68px); letter-spacing: -.05em; }
+.copy p { max-width: 380px; margin: 0 0 34px; color: var(--muted); font-size: 21px; line-height: 1.45; }
+.copy > a { align-self: flex-start; }
+/* The ASCII piece hangs in a meadow-toned frame, like a plate in the field guide. */
+.art { display: grid; place-items: center; width: 100%; aspect-ratio: 1.2; overflow: hidden; border-radius: 10px; background: var(--meadow); }
+.art > * { width: 88%; height: 88%; }
 .copy, .art { animation: panel-in .32s var(--ease-out) both; }
 .art { animation-delay: .04s; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
 
 @media (max-width: 800px) {
-  .experience { margin-top: 32px; }
-  .panel { gap: 28px; padding: 28px; }
-  .copy { padding-left: 0; }
-  .copy p { font-size: 19px; }
+  .panel { grid-template-columns: 1fr; }
+  .copy { padding: 18px 12px 8px; }
+  .copy p { font-size: 19px; min-height: 84px; margin-bottom: 24px; }
+  .art { aspect-ratio: 1.3; }
 }
 @media (max-width: 600px) {
-  .tabs { --tab-gap: 6px; --tab-pad: 12px; }
-  .tab { min-height: 54px; padding: 14px 8px; font-size: 16px; }
-  .panel { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
-  .copy h3 { margin-bottom: 14px; font-size: 30px; }
-  .copy p { min-height: 86px; margin-bottom: 24px; }
-  .art { aspect-ratio: 1.3; }
+  .tabs { --tab-gap: 4px; --tab-pad: 8px; }
+  .tab { min-height: 50px; padding: 12px 6px; font-size: 16px; }
+  .copy h3 { font-size: 36px; margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tab, .indicator { transition: none; }
-  @keyframes panel-in { from { opacity: 0; } }
 }

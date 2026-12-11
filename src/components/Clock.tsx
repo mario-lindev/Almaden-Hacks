@@ -11,6 +11,8 @@ export function countdownAt(now: number) {
     Math.floor(seconds / 60) % 60, seconds % 60];
 }
 
+const UNITS = ["days", "hrs", "min", "sec"];
+
 export default function Clock() {
   const [remaining, setRemaining] = useState<number[] | null>(null);
   useEffect(() => {
@@ -19,16 +21,19 @@ export default function Clock() {
     const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
   }, []);
-  const started = remaining?.every(value => value === 0);
-  return <div className="countdown" role="group" aria-label="Countdown to June 5, 2027 at 8 AM Pacific">
-    {started && <p className="countdown-status">The event has started.</p>}
-    <div className="countdown-units" aria-live="off">
-      {["Days", "Hours", "Minutes", "Seconds"].map((label, i) => <div className="countdown-unit" key={label}>
-        <span className="countdown-number">{remaining
-          ? <span className="countdown-digit" key={remaining[i]}>{String(remaining[i]).padStart(2, "0")}</span>
-          : "––"}</span>
-        <span className="countdown-caption">{label}</span>
-      </div>)}
-    </div>
-  </div>;
+
+  if (remaining?.every(value => value === 0)) return <span className="countdown-status">Happening now</span>;
+
+  return (
+    <span className="countdown-units" role="group" aria-label="Countdown to June 5, 2027 at 8 AM Pacific">
+      {UNITS.map((label, i) => (
+        <span className="countdown-unit" key={label}>
+          <span className="countdown-number">{remaining
+            ? <span className="countdown-digit" key={remaining[i]}>{String(remaining[i]).padStart(2, "0")}</span>
+            : "––"}</span>
+          <span className="countdown-caption">{label}</span>
+        </span>
+      ))}
+    </span>
+  );
 }

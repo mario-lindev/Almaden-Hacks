@@ -31,7 +31,7 @@ export default function SponsorPage() {
           <p className={styles.label}>Sponsor prospectus · 2027</p>
           <h1>Give the next generation<br /><em>room to build.</em></h1>
           <p className={styles.lead}>A student-built day of software, hardware, and possibility. Help make it happen in the heart of Almaden.</p>
-          <div className={styles.actions}><a className="button" href={contact}>Let’s partner <Icon name="arrow-up-right" /></a><a className="button button-secondary" href="/downloads/almaden-hacks-sponsor-prospectus.pdf" download>Download prospectus <span aria-hidden="true">↓</span></a></div>
+          <div className={styles.actions}><a className="button" href={contact}>Let’s partner <Icon name="arrow-up-right" /></a><a className="button button-secondary" href="/downloads/almaden-hacks-sponsor-prospectus.pdf" download>Download prospectus <Icon name="arrow-down" /></a></div>
         </div>
       </header>
 
@@ -50,6 +50,6 @@ export default function SponsorPage() {
 
       <section className={styles.contact} aria-labelledby="contact-title"><div><h2 id="contact-title">Let’s build<br /><em>something together.</em></h2><p>Tell us what you would like to support, the resources you can offer, and any requirements. We will work out the details with you.</p><a className="text-link" href={contact}>{prospectus.contact} <Icon name="arrow-up-right" /></a></div><aside><h3>Ready to start?</h3><ol><li>Introduce your company and the support you have in mind.</li><li>Agree on the contribution, logistics, and recognition with our team.</li><li>Help students bring their ideas to life.</li></ol><p>{prospectus.fiscal}</p><a className="text-link" href="https://hcb.hackclub.com/almaden-hacks" target="_blank" rel="noopener noreferrer">Our HCB page <Icon name="arrow-up-right" /></a></aside></section>
     </main>
-    <footer className={styles.footer}><Link className={styles.wordmark} href="/">Almaden Hacks</Link><span>Organized by students at Leland High School.</span><a href="/downloads/almaden-hacks-sponsor-prospectus.pdf" download>Download PDF ↓</a></footer>
+    <footer className={styles.footer}><Link className={styles.wordmark} href="/">Almaden Hacks</Link><span>Organized by students at Leland High School.</span><a href="/downloads/almaden-hacks-sponsor-prospectus.pdf" download>Download PDF <Icon name="arrow-down" /></a></footer>
   </>;
 }
