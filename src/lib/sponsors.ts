@@ -34,13 +34,27 @@ export const SPONSOR_GROUPS: SponsorGroup[] = [
     ]
   },
   {
-    "title": "Hardware Sponsor",
+    "title": "Hardware Sponsors",
     "backers": [
       {
         "name": "Dream Labs",
         "href": "https://dreamlabs.ai/",
         "logo": "/marks/dream-labs.svg",
         "description": "Hardware sponsor",
+        "layout": "wordmark"
+      },
+      {
+        "name": "PCBWay",
+        "href": "https://www.pcbway.com",
+        "logo": "/marks/pcbway.svg",
+        "description": "50–60 PCBs, coupons for winners",
+        "layout": "wordmark"
+      },
+      {
+        "name": "iFixit",
+        "href": "https://www.ifixit.com",
+        "logo": "/marks/ifixit.svg",
+        "description": "Mako and Pro Tech toolkits for teams and prizes",
         "layout": "wordmark"
       }
     ]
@@ -66,20 +80,6 @@ export const SPONSOR_GROUPS: SponsorGroup[] = [
   {
     "title": "Silver",
     "backers": [
-      {
-        "name": "PCBWay",
-        "href": "https://www.pcbway.com",
-        "logo": "/marks/pcbway.svg",
-        "description": "50–60 PCBs, coupons for winners",
-        "layout": "wordmark"
-      },
-      {
-        "name": "iFixit",
-        "href": "https://www.ifixit.com",
-        "logo": "/marks/ifixit.svg",
-        "description": "Mako and Pro Tech toolkits for teams and prizes",
-        "layout": "wordmark"
-      },
       {
         "name": "Scrimba",
         "href": "https://scrimba.com",
