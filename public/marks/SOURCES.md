@@ -5,6 +5,7 @@ All logos are local files served by this site. They are authentic sponsor marks,
 | Sponsor | Local asset | Official source and verification |
 | --- | --- | --- |
 | YRI Fellowship | `yri-wordmark.png` | Official [YRI logo](https://www.yriscience.com/yrilogo.png); original verified byte-for-byte; uniform black margins trimmed without altering the wordmark. See [Gold and food audit](FOOD-GOLD-SOURCES.md). |
+| Dream Labs | `dream-labs.svg` | Official [Dream Labs wordmark](https://dreamlabs.ai/brand/lockup.svg), used in the Dream Labs homepage header. |
 | ElevenLabs | `elevenlabs.svg` | Official [ElevenLabs website](https://elevenlabs.io) full vector wordmark. See [Gold and food audit](FOOD-GOLD-SOURCES.md). |
 | PCBWay | `pcbway.svg` | Official [PCBWay vector logo](https://pcbwayfile.s3.us-west-2.amazonaws.com/web/250220/PCBWayBadgeContestLOGOdownload.svg), distributed through its badge contest announcement. |
 | iFixit | `ifixit.svg` | Full official vector logo from the [iFixit homepage](https://www.ifixit.com) header; same icon and wordmark paths as the current header artwork. |

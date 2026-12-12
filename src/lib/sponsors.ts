@@ -34,6 +34,18 @@ export const SPONSOR_GROUPS: SponsorGroup[] = [
     ]
   },
   {
+    "title": "Hardware Sponsor",
+    "backers": [
+      {
+        "name": "Dream Labs",
+        "href": "https://dreamlabs.ai/",
+        "logo": "/marks/dream-labs.svg",
+        "description": "Hardware sponsor",
+        "layout": "wordmark"
+      }
+    ]
+  },
+  {
     "title": "Gold",
     "backers": [
       {
